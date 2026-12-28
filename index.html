@@ -2,24 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devil Fire War</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devil Fire War — Official Support &amp; Privacy</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
-body { font: 1.0625rem/1.65 system-ui, sans-serif; max-width: 66ch; margin: 2.5rem auto; padding: 0 1.25rem; overflow-wrap: anywhere; color: #1a1a1a; background: #ffffff; }
-h1 { font-size: 1.8rem; line-height: 1.2; }
-h2 { font-size: 1.25rem; line-height: 1.35; margin-top: 1.7em; }
-a { color: #9c2b1b; }
+  :root {
+    --bg-deep: #12071d;
+    --card-top: #371645;
+    --card-bot: #1b0a29;
+    --gold-hi: #ffe89e;
+    --gold: #ffca66;
+    --gold-dark: #c97f34;
+    --text: #f8ecd5;
+    --muted: #d8c2dc;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(ellipse at 50% 0%, #441748 0%, #1d0a2e 45%, var(--bg-deep) 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+    text-align: center;
+  }
+  .portal {
+    padding: 24px 20px 28px;
+    border-radius: 26px;
+    background: linear-gradient(180deg, var(--card-top), var(--card-bot));
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 0 0 3px #4b1929, 0 18px 46px rgba(0, 0, 0, 0.6), inset 0 0 32px rgba(255, 128, 42, 0.16);
+  }
+  .logo {
+    width: min(290px, 76vw);
+    height: auto;
+    display: block;
+    margin: 0 auto 6px;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+  }
+  .hero-imp {
+    width: 156px;
+    height: 156px;
+    object-fit: contain;
+    display: block;
+    margin: 8px auto 12px;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+    animation: floatImp 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes floatImp {
+    from { transform: translateY(0px) rotate(-1.5deg); }
+    to { transform: translateY(-8px) rotate(1.5deg); }
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    color: var(--gold-hi);
+    text-shadow: 0 3px 0 #551020;
+  }
+  p {
+    margin: 0 auto 20px;
+    max-width: 460px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-fire, .btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(280px, 100%);
+    height: 54px;
+    border-radius: 18px;
+    text-decoration: none;
+    font-size: 16.5px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    transition: transform 0.12s ease;
+  }
+  .btn-fire {
+    color: #ffffff;
+    background: linear-gradient(180deg, #ffe26d 0%, #ff8f18 42%, #e43d0a 58%, #a61504 100%);
+    border: 2.5px solid #ffea9c;
+    box-shadow: 0 4px 0 #6e1206, 0 0 22px rgba(255, 88, 18, 0.45);
+    text-shadow: 0 2px 2px #6b1106;
+  }
+  .btn-dark {
+    color: var(--gold-hi);
+    background: linear-gradient(180deg, #623a77, #341a46 58%, #210e2d);
+    border: 2px solid var(--gold-dark);
+    box-shadow: 0 4px 0 #15061c;
+  }
+  .btn-fire:hover, .btn-dark:hover { transform: translateY(-1px); }
+  .contact {
+    margin-top: 22px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .contact a {
+    color: var(--gold);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-imp { animation: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-<h1>Devil Fire War</h1>
-<p>Official support and privacy documentation for Devil Fire War on iOS.</p>
-<h2>Pages</h2>
-<p><a href="support.html">Devil Fire War Support</a></p>
-<p><a href="privacy-policy.html">Devil Fire War Privacy Policy</a></p>
-<h2>Contact</h2>
-<p><a href="mailto:support@devilfirewar.com">support@devilfirewar.com</a></p>
-</main>
+<div class="wrap">
+  <main class="portal">
+    <img class="logo" src="img/logo.webp" alt="Devil Fire War">
+    <img class="hero-imp" src="img/hero.webp" alt="Devil Fire War Guardian">
+    <h1>Citadel Support Portal</h1>
+    <p>Official player support and privacy documentation for Devil Fire War on iOS — portrait merge &amp; lane defense.</p>
+    <div class="actions">
+      <a class="btn-fire" href="support.html">Player Support &amp; FAQ</a>
+      <a class="btn-dark" href="privacy-policy.html">Privacy Policy</a>
+    </div>
+    <div class="contact">
+      Contact: <a href="mailto:support@devilfirewar.com">support@devilfirewar.com</a>
+    </div>
+  </main>
+</div>
 </body>
 </html>

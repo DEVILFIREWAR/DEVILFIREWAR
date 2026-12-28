@@ -2,36 +2,298 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devil Fire War Privacy Policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devil Fire War — Privacy Policy</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
-body { font: 1.0625rem/1.65 system-ui, sans-serif; max-width: 66ch; margin: 2.5rem auto; padding: 0 1.25rem; overflow-wrap: anywhere; color: #1a1a1a; background: #ffffff; }
-h1 { font-size: 1.8rem; line-height: 1.2; }
-h2 { font-size: 1.25rem; line-height: 1.35; margin-top: 1.7em; }
-a { color: #9c2b1b; }
+  :root {
+    --bg-deep: #12071d;
+    --card-top: #371645;
+    --card-bot: #1b0a29;
+    --gold-hi: #ffe89e;
+    --gold: #ffca66;
+    --gold-dark: #c97f34;
+    --crimson-top: #9e2736;
+    --crimson-bot: #5c1326;
+    --text: #f8ecd5;
+    --muted: #d8c2dc;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(ellipse at 50% 0%, #441748 0%, #1d0a2e 45%, var(--bg-deep) 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 18%, rgba(255, 118, 34, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 82% 76%, rgba(255, 72, 24, 0.12) 0%, transparent 46%);
+    z-index: 0;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .top-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .nav-pill {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #522962, #29123a);
+    border: 1.5px solid rgba(255, 202, 102, 0.55);
+    box-shadow: 0 3px 0 #15061c;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .nav-pill:hover { border-color: var(--gold-hi); transform: translateY(-1px); }
+  .nav-pill.active {
+    background: linear-gradient(180deg, #ffdd66, #f57e12 52%, #b82309);
+    border-color: #ffea9c;
+    color: #ffffff;
+    text-shadow: 0 1px 2px #6b1106;
+    box-shadow: 0 3px 0 #6b1106, 0 0 16px rgba(255, 102, 24, 0.42);
+  }
+  .hero {
+    text-align: center;
+    padding: 16px 18px 22px;
+    margin-bottom: 18px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(66, 24, 74, 0.85), rgba(26, 10, 40, 0.94));
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 0 0 3px #4b1929, 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(255, 128, 42, 0.16);
+  }
+  .hero-logo {
+    width: min(230px, 64vw);
+    height: auto;
+    display: block;
+    margin: 0 auto 6px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+  }
+  .hero h1 {
+    margin: 4px 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 5vw, 31px);
+    color: var(--gold-hi);
+    text-shadow: 0 3px 0 #551020, 0 0 18px rgba(255, 138, 36, 0.35);
+  }
+  .effective {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(18, 7, 29, 0.72);
+    border: 1px solid rgba(255, 206, 112, 0.48);
+    color: var(--gold-hi);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .card {
+    margin-bottom: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--card-top), var(--card-bot));
+    border: 2px solid var(--gold-dark);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 232, 168, 0.22);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: linear-gradient(180deg, var(--crimson-top), var(--crimson-bot));
+    border-bottom: 2px solid var(--gold-dark);
+  }
+  .card-head .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(20, 6, 24, 0.55);
+    border: 1.5px solid var(--gold);
+    color: var(--gold-hi);
+    font-size: 13px;
+    font-weight: 900;
+    flex: none;
+  }
+  .card-head h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: var(--gold-hi);
+    text-shadow: 0 2px 2px #3c0814;
+  }
+  .card-body {
+    padding: 15px 18px;
+    font-size: 14.5px;
+  }
+  .card-body p {
+    margin: 0 0 10px;
+  }
+  .card-body p:last-child { margin-bottom: 0; }
+  .cta-wrap {
+    text-align: center;
+    margin-top: 12px;
+  }
+  .fire-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 18px;
+    font-weight: 900;
+    font-size: 15px;
+    color: #ffffff;
+    background: linear-gradient(180deg, #ffe26d 0%, #ff8f18 42%, #e43d0a 58%, #a61504 100%);
+    border: 2.5px solid #ffea9c;
+    box-shadow: 0 4px 0 #6e1206, 0 0 22px rgba(255, 88, 18, 0.45);
+    text-shadow: 0 2px 2px #6b1106;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .footer a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<main>
-<h1>Devil Fire War Privacy Policy</h1>
-<h2>Overview</h2>
-<p>Effective Date: December 28, 2026</p>
-<p>This Privacy Policy explains how Devil Fire War handles information on iOS. Devil Fire War is an offline, single-player game with no account registration, no in-app purchases, and no third-party advertising.</p>
-<h2>Data Collection and Advertising Identifier</h2>
-<p>Devil Fire War does not collect, store on external servers, sell, or share personal data. The app does not integrate advertising networks, analytics SDKs, or cross-app tracking tools, and does not request or collect the Advertising Identifier (IDFA).</p>
-<h2>Local Device Storage</h2>
-<p>Your gameplay progress—including your chosen in-game display name, avatar, wave progress, wall level, weapon inventory, coin balance, recent coin records, collection discoveries, daily reward and wheel timers, and audio or vibration preferences—is stored solely on your local device. This information never leaves your device.</p>
-<h2>Network Requests</h2>
-<p>When you choose Privacy Policy inside the in-game Settings screen, the app may request this hosted Privacy Policy page so you can read the current text. If your device is offline or the page cannot be reached, the app displays the bundled local copy instead.</p>
-<h2>Data Retention and Deletion</h2>
-<p>Because all game progress is stored locally on your device and no copies are held on our servers, your data remains on your device for as long as the app is installed. You can delete all locally stored game data at any time by deleting Devil Fire War from your iOS device.</p>
-<h2>Children's Privacy</h2>
-<p>Devil Fire War does not knowingly collect personal information from anyone, including children under the age of 13 or the applicable age of digital consent in your region.</p>
-<h2>Policy Updates</h2>
-<p>We may update this Privacy Policy to reflect changes to the game or legal requirements. Any updated version will be published on this page with an updated effective date.</p>
-<h2>Contact</h2>
-<p>If you have questions about this Privacy Policy or how Devil Fire War handles your data, please contact us at:</p>
-<p><a href="mailto:support@devilfirewar.com">support@devilfirewar.com</a></p>
-</main>
+<div class="wrap">
+  <nav class="top-nav" aria-label="Site navigation">
+    <a class="nav-pill" href="index.html">Citadel</a>
+    <a class="nav-pill" href="support.html">Support</a>
+    <a class="nav-pill active" href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+
+  <header class="hero">
+    <img class="hero-logo" src="img/logo.webp" alt="Devil Fire War">
+    <h1>Privacy Policy</h1>
+    <div class="effective">Effective Date: December 28, 2026</div>
+    <div class="badges">
+      <span class="badge">Offline Single-Player</span>
+      <span class="badge">No Ads &middot; No IDFA</span>
+      <span class="badge">No In-App Purchases</span>
+      <span class="badge">Local Save Only</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="num">1</span>
+      <h2>Overview</h2>
+    </div>
+    <div class="card-body">
+      <p>This Privacy Policy explains how <strong>Devil Fire War</strong> handles information on iOS. Devil Fire War is designed as an offline, single-player defense game with no account registration, no in-app purchases, and no third-party advertising.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="num">2</span>
+      <h2>Data Collection &amp; Advertising Identifier</h2>
+    </div>
+    <div class="card-body">
+      <p>Devil Fire War does <strong>not</strong> collect, store on external servers, sell, or share personal data. The app does not integrate advertising networks, analytics SDKs, or cross-app tracking tools, and does not request or collect the Advertising Identifier (IDFA).</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="num">3</span>
+      <h2>Local Device Storage</h2>
+    </div>
+    <div class="card-body">
+      <p>Your gameplay progress—including your chosen in-game display name, avatar, wave progress, wall level, weapon inventory, coin balance, recent coin records, collection discoveries, daily reward and wheel timers, and audio or vibration preferences—is stored solely on your local iOS device. This data never leaves your device.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="num">4</span>
+      <h2>Network Requests</h2>
+    </div>
+    <div class="card-body">
+      <p>When you open <strong>Privacy Policy</strong> inside the in-game Settings menu, the app may request this hosted page so you can view the current policy text. If your device is offline or the page cannot be reached, the app automatically displays the bundled local copy instead.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="num">5</span>
+      <h2>Data Retention &amp; Deletion</h2>
+    </div>
+    <div class="card-body">
+      <p>Because all game progress is stored locally on your device and no copies exist on our servers, your data remains on your device for as long as the app is installed. You can delete all locally stored game data at any time by deleting Devil Fire War from your iOS device.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="num">6</span>
+      <h2>Children's Privacy &amp; Policy Updates</h2>
+    </div>
+    <div class="card-body">
+      <p>Devil Fire War does not knowingly collect personal information from anyone, including children under 13 or the applicable age of digital consent in your region.</p>
+      <p>We may update this Privacy Policy to reflect changes to the game or legal requirements. Any revised version will be posted on this page with an updated effective date.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="num">7</span>
+      <h2>Contact Us</h2>
+    </div>
+    <div class="card-body">
+      <p>If you have any questions about this Privacy Policy or how Devil Fire War handles your data, please contact us:</p>
+      <div class="cta-wrap">
+        <a class="fire-btn" href="mailto:support@devilfirewar.com">support@devilfirewar.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Devil Fire War &middot; Offline iOS Edition &middot; <a href="support.html">Support</a>
+  </footer>
+</div>
 </body>
 </html>

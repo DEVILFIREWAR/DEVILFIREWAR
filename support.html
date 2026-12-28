@@ -2,32 +2,365 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devil Fire War Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devil Fire War — Support</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
-body { font: 1.0625rem/1.65 system-ui, sans-serif; max-width: 66ch; margin: 2.5rem auto; padding: 0 1.25rem; overflow-wrap: anywhere; color: #1a1a1a; background: #ffffff; }
-h1 { font-size: 1.8rem; line-height: 1.2; }
-h2 { font-size: 1.25rem; line-height: 1.35; margin-top: 1.7em; }
-a { color: #9c2b1b; }
+  :root {
+    --bg-deep: #12071d;
+    --bg-mid: #230d35;
+    --card-top: #371645;
+    --card-bot: #1b0a29;
+    --gold-hi: #ffe89e;
+    --gold: #ffca66;
+    --gold-dark: #c97f34;
+    --crimson-top: #9e2736;
+    --crimson-bot: #5c1326;
+    --text: #f8ecd5;
+    --muted: #d8c2dc;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(ellipse at 50% 0%, #441748 0%, #1d0a2e 45%, var(--bg-deep) 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(255, 118, 34, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 84% 72%, rgba(255, 72, 24, 0.12) 0%, transparent 46%);
+    z-index: 0;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .top-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .nav-pill {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #522962, #29123a);
+    border: 1.5px solid rgba(255, 202, 102, 0.55);
+    box-shadow: 0 3px 0 #15061c;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .nav-pill:hover { border-color: var(--gold-hi); transform: translateY(-1px); }
+  .nav-pill.active {
+    background: linear-gradient(180deg, #ffdd66, #f57e12 52%, #b82309);
+    border-color: #ffea9c;
+    color: #ffffff;
+    text-shadow: 0 1px 2px #6b1106;
+    box-shadow: 0 3px 0 #6b1106, 0 0 16px rgba(255, 102, 24, 0.42);
+  }
+  .hero {
+    text-align: center;
+    padding: 14px 18px 22px;
+    margin-bottom: 18px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(66, 24, 74, 0.85), rgba(26, 10, 40, 0.94));
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 0 0 3px #4b1929, 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(255, 128, 42, 0.16);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-logo {
+    width: min(250px, 68vw);
+    height: auto;
+    display: block;
+    margin: 0 auto 4px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 186, 68, 0.14);
+    border: 1px solid rgba(255, 206, 112, 0.5);
+    color: var(--gold-hi);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 4px 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 5vw, 32px);
+    color: var(--gold-hi);
+    text-shadow: 0 3px 0 #551020, 0 0 18px rgba(255, 138, 36, 0.35);
+  }
+  .hero p {
+    margin: 0 auto;
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .hero-imp {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    margin: 12px auto 0;
+    display: block;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+    animation: floatImp 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes floatImp {
+    from { transform: translateY(0px) rotate(-1.5deg); }
+    to { transform: translateY(-7px) rotate(1.5deg); }
+  }
+  .card {
+    margin-bottom: 16px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--card-top), var(--card-bot));
+    border: 2px solid var(--gold-dark);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 232, 168, 0.22);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(180deg, var(--crimson-top), var(--crimson-bot));
+    border-bottom: 2px solid var(--gold-dark);
+  }
+  .card-head img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  }
+  .card-head h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    color: var(--gold-hi);
+    text-shadow: 0 2px 2px #3c0814;
+  }
+  .card-body {
+    padding: 16px 18px;
+    font-size: 14.5px;
+  }
+  .card-body p {
+    margin: 0 0 12px;
+  }
+  .card-body p:last-child { margin-bottom: 0; }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .guide-item {
+    padding: 12px 13px;
+    border-radius: 14px;
+    background: rgba(16, 6, 26, 0.56);
+    border: 1px solid rgba(255, 202, 102, 0.28);
+  }
+  .guide-item strong {
+    display: block;
+    color: var(--gold);
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+  .guide-item span {
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  details {
+    border-radius: 14px;
+    background: rgba(16, 6, 26, 0.52);
+    border: 1px solid rgba(255, 202, 102, 0.28);
+    padding: 11px 14px;
+    margin-bottom: 10px;
+  }
+  details:last-child { margin-bottom: 0; }
+  summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--gold-hi);
+    font-size: 14.5px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 900;
+  }
+  details[open] summary::after { content: "−"; }
+  details p {
+    margin: 10px 0 0;
+    color: var(--text);
+    font-size: 14px;
+  }
+  .checklist {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+  .checklist li { margin: 5px 0; }
+  .cta-wrap {
+    text-align: center;
+    margin-top: 14px;
+  }
+  .fire-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    padding: 13px 26px;
+    border-radius: 18px;
+    font-weight: 900;
+    font-size: 15.5px;
+    color: #ffffff;
+    background: linear-gradient(180deg, #ffe26d 0%, #ff8f18 42%, #e43d0a 58%, #a61504 100%);
+    border: 2.5px solid #ffea9c;
+    box-shadow: 0 4px 0 #6e1206, 0 0 22px rgba(255, 88, 18, 0.45);
+    text-shadow: 0 2px 2px #6b1106;
+    transition: transform 0.12s ease;
+  }
+  .fire-btn:hover { transform: translateY(-1px); }
+  .fire-btn:active { transform: translateY(1px); }
+  .footer {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .footer a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .footer a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-imp { animation: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-<h1>Devil Fire War Support</h1>
-<h2>Getting Help</h2>
-<p>Thank you for playing Devil Fire War. If you run into an issue, have a question about gameplay, or want to share feedback, you can reach us by email using the address at the bottom of this page.</p>
-<p>When writing to us, please include your iPhone model, iOS version, the Devil Fire War app version, and the steps to reproduce the issue so we can investigate more effectively.</p>
-<h2>Gameplay Basics</h2>
-<p>Tap Forge to craft weapons for free, drag matching tiers together to merge stronger gear, and place weapons into the five gold defense slots to guard each lane. Swipe across the battlefield to collect dropped coins and upgrade your wall between assaults.</p>
-<p>During Bomb Rift and Boss waves, drag incoming bombs from storage into an open gold slot and tap FIRE before the five-second fuse runs out. You can replay the guided tutorial at any time from Lobby &gt; Help &gt; Practice Tutorial.</p>
-<h2>Troubleshooting</h2>
-<p>No sound or vibration: Open Settings from the top-right gear icon in the Lobby and confirm that Music, Sound FX, and Vibration are turned on. Also verify that your iPhone is not muted via the hardware silent switch or Focus mode.</p>
-<p>Progress and local save: Devil Fire War is an offline single-player game and saves your progress locally on your device. Quick Trials and Collection previews run in sandbox mode and never overwrite your main save. Deleting the app removes local save data.</p>
-<p>App becomes unresponsive: Close the app from the iOS app switcher and reopen it. If the issue persists, restart your device and make sure you are running the latest version of Devil Fire War from the App Store.</p>
-<h2>Privacy</h2>
-<p>You can review our privacy practices on the <a href="privacy-policy.html">Devil Fire War Privacy Policy</a> page.</p>
-<h2>Contact</h2>
-<p><a href="mailto:support@devilfirewar.com">support@devilfirewar.com</a></p>
-</main>
+<div class="wrap">
+  <nav class="top-nav" aria-label="Site navigation">
+    <a class="nav-pill" href="index.html">Citadel</a>
+    <a class="nav-pill active" href="support.html">Support</a>
+    <a class="nav-pill" href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+
+  <header class="hero">
+    <img class="hero-logo" src="img/logo.webp" alt="Devil Fire War">
+    <div class="hero-badge">Official iOS Support</div>
+    <h1>Guardian Support</h1>
+    <p>Need help defending the five lanes, reporting a bug, or sharing feedback? Everything you need is right here.</p>
+    <img class="hero-imp" src="img/hero.webp" alt="Devil Fire War Guardian">
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <img src="img/sword.webp" alt="">
+      <h2>Battlefield Basics</h2>
+    </div>
+    <div class="card-body">
+      <div class="guide-grid">
+        <div class="guide-item">
+          <strong>1. Forge &amp; Merge</strong>
+          <span>Tap Forge 4–8 times for a free weapon. Drag two matching tiers together to upgrade up to Tier 20, or tap a weapon then its destination slot.</span>
+        </div>
+        <div class="guide-item">
+          <strong>2. Guard All Five Lanes</strong>
+          <span>Only weapons placed in the five gold slots fire, and each defends its own lane. Watch for red pulsing lane alerts and upgrade your wall to survive.</span>
+        </div>
+        <div class="guide-item">
+          <strong>3. Rifts &amp; Boss Bombs</strong>
+          <span>Break 5 crystals in Crystal Rift before time runs out. During Bomb Rift and Boss waves, drag stored bombs to a gold slot and tap FIRE within 5 seconds.</span>
+        </div>
+        <div class="guide-item">
+          <strong>4. Collect &amp; Treasure Hunt</strong>
+          <span>Tap or swipe across the battlefield to pick up dropped coins. After Boss waves, test Ruby, Frost, Jade, or Master keys on 24 unmarked chests within 45 seconds.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <img src="img/shield.webp" alt="">
+      <h2>Troubleshooting &amp; FAQ</h2>
+    </div>
+    <div class="card-body">
+      <details open>
+        <summary>How do I replay the tutorial?</summary>
+        <p>Open the Lobby, tap <strong>Help</strong> on the right side, and choose <strong>Practice Tutorial</strong>. Practice runs in sandbox mode and never overwrites your real progress.</p>
+      </details>
+      <details>
+        <summary>No sound effects, music, or vibration?</summary>
+        <p>Tap the gear icon in the top-right corner of the Lobby to open <strong>Settings</strong> and make sure Music, Sound FX, and Vibration are set to <strong>ON</strong>. Also check your iPhone's hardware silent switch and volume.</p>
+      </details>
+      <details>
+        <summary>Where is my game progress saved?</summary>
+        <p>Devil Fire War is an offline single-player game. Your wave progress, weapons, wall level, coins, and collection are saved locally on your iPhone. Quick Trials and Collection previews run in sandbox mode and do not alter your main save. Deleting the app removes local save data.</p>
+      </details>
+      <details>
+        <summary>The game froze or became unresponsive</summary>
+        <p>Close Devil Fire War from the iOS app switcher and reopen it. If the problem continues, restart your iPhone and make sure you have the latest version installed from the App Store.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <img src="img/chest.webp" alt="">
+      <h2>Contact Support</h2>
+    </div>
+    <div class="card-body">
+      <p>Still need assistance or spotted an issue? Email our support inbox directly. Including the following details helps us diagnose issues faster:</p>
+      <ul class="checklist">
+        <li>Your iPhone model and iOS version</li>
+        <li>Devil Fire War app version and current wave number</li>
+        <li>Brief steps to reproduce what happened</li>
+      </ul>
+      <div class="cta-wrap">
+        <a class="fire-btn" href="mailto:support@devilfirewar.com">Email support@devilfirewar.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Devil Fire War &middot; Offline iOS Edition &middot; <a href="privacy-policy.html">Privacy Policy</a>
+  </footer>
+</div>
 </body>
 </html>
